@@ -1,0 +1,137 @@
+SHIPYARD
+Ship and blueprint editor for Space Engineers 2
+
+Extract the ZIP before running Shipyard.exe. Shipyard reads vanilla parts from
+the local game installation. The game can stay closed while you build.
+If asked for the content folder, select SpaceEngineers2\GameData\Vanilla\Content.
+
+
+FIRST BLOCK
+-----------
+Press Tab to release the mouse. Pick a part from the library, then point at
+the grid and left-click. Press Tab again to fly. Aim at a face to add the next
+block. F frames your ship. F2 saves an editable .yard project.
+
+Green marks open space. Red marks a collision or an erase preview. The blue
+line points forward and the gold line points up. Shipyard checks rectangular
+bounds, so a sloped or hollow part can block a placement that looks clear.
+
+
+FLIGHT AND VIEW
+---------------
+    Mouse             Look around
+    Tab               Switch between flight and the pointer
+    W / S             Fly forward / backward
+    A / D             Strafe left / right
+    Space / C         Rise / descend
+    Q / E             Roll left / right
+    Shift / Z         Boost / slow down
+    Mouse wheel       Move closer / farther
+    F                 Frame the selection or the whole ship
+    Home              Reset the view and level the camera
+    G / F6            Toggle the grid / textures
+    F1                Show controls
+
+Movement follows the camera, including its roll. Hide armor exposes machinery.
+Cutaway Y hides blocks above a grid layer. Exports include hidden blocks.
+
+
+BUILDING
+--------
+    1 / 2 / 3 / 4     Build / Select / Paint / Erase
+    /                 Search parts. Press Enter to return to the grid.
+    Left-click        Use the active tool
+    Right-click       Erase the targeted block
+    Middle-click      Pick up a block's type, size, paint and orientation
+    R / Shift+R       Cycle available sizes forward / backward
+    Alt               Snap placement to 0.25 m steps
+    Ctrl + W / S      Tilt the preview
+    Ctrl + A / D      Turn the preview
+    Ctrl + Q / E      Roll the preview
+    Ctrl+Z / Ctrl+Y   Undo / redo
+
+Hold Ctrl and tap a direction to turn 90 degrees relative to the view.
+In Build and Paste, Ctrl+S, Ctrl+A and Ctrl+E rotate the preview. Use F2 to
+save, Ctrl+Shift+A to select all visible blocks and Ctrl+Shift+E to export.
+
+Drag with the left button to build a line or with the right button to erase
+one. The status bar shows the axis and block count. In pointer mode, drag
+along the direction you see on screen. For a column, view the starting face
+at an angle and pull outward.
+
+Hold Shift during a drag to fill or erase a rectangle on the starting face.
+Release Shift to return to a line. Release the mouse button to apply the edit.
+Esc cancels the drag. One undo reverses the entire edit.
+
+
+MIRROR X
+--------
+Mirror X works across the blue centerline. Each side fills independently.
+Existing parts stay in place. Paired thrusters face opposite directions.
+
+Right-click, Erase and Delete also remove the opposite block, even if its
+shape, size or paint differs. Hold the mouse button to see both targets in
+red. With several smaller parts opposite a large one, the point you click
+determines which part to remove. If that spot is empty, Shipyard removes a
+counterpart only when there is a single candidate. Hidden counterparts stay
+in place. Turn Mirror X off to erase on one side.
+
+
+SELECTION AND GROUPS
+--------------------
+Press 2, then click a block or drag a box around block centers. A box can
+select through the hull. Ctrl-click adds or removes individual selections.
+Drag a colored arrow to move in 0.25 m steps or a ring to turn by 90 degrees.
+Red is X, green is Y and blue is Z. Esc or right-click cancels a move.
+
+    Ctrl+C / Ctrl+X   Copy / cut the selection
+    Ctrl+V            Paste. Rotate with Ctrl and click to place.
+    Delete            Remove the selection and any Mirror X counterparts
+    Ctrl+G            Group two or more blocks or rename one selected group
+    Ctrl+Shift+G      Ungroup without moving the blocks
+    Ctrl+I            Insert a saved component
+
+Selecting one group member selects the whole component, including hidden
+members. Grouping multiple components merges them. Use Components > Select
+on ship to find a group by name. Cut removes only the copied selection.
+
+To reuse a group, select it and choose Export component. Save it as a .yard
+file, then insert it in another project with Ctrl+I. Each copy is independent.
+The same menu can export just that component as a blueprint or OBJ.
+
+
+MECHANICAL PARTS
+----------------
+Suspensions include a wheel. Hinges, rotors and pistons include a head.
+Aim at the base and press H to remove or restore its attachment. An amber
+warning means the attachment needs more space.
+
+Right-click a head or wheel to detach it. Mirror X also detaches the opposite
+attachment. Right-clicking the base removes the whole assembly.
+
+A .yard project keeps attachment and group data. The preview shows retracted
+pistons and stationary wheels. Shipyard does not simulate moving subgrids.
+
+
+FILES AND EXPORT
+----------------
+    Ctrl+N / Ctrl+O   New grid / open a .yard or compatible grid text file
+    F2                Save project
+    Ctrl+Shift+S      Save as
+    Ctrl+Shift+E      Export the whole main grid to Space Engineers 2
+
+Save the project first. Choose Export to SE2, enter a name and click Queue
+blueprint. Load or reload a world, then press F10 and search for the queued
+name. A number is added if that name is already taken.
+
+The blueprint includes hidden main-grid blocks and mechanical bases. Heads
+and wheels stay in the .yard file. Check them after import and fit any missing
+parts in the game. Check thruster directions, power and conveyors before flight.
+
+The local queue is under %APPDATA%\SpaceEngineers2\AppData\SE1GridsToImport.
+Check SE1ImportedGrids or SE1GridsFailedToImport in the same parent folder
+for the result. World saves and native grid.json.vrb files cannot be opened.
+
+Model OBJ writes a simplified model in metres, including attachment shapes.
+Keep the .mtl file beside the .obj for paint colors. Use Export to SE2 for
+a playable blueprint.
