@@ -13,4 +13,4 @@ Fit wheels and heads in game after export.
 What you need
 64-bit Windows and an installed copy of Space Engineers 2. Extract the ZIP before running it. The app isn’t code-signed, so Windows may warn you the first time you run it.
 
-© 2026 YOUR NAME. All rights reserved. Unofficial fan project, not affiliated with or endorsed by Keen Software House.
+© 2026 Grim-beard. All rights reserved. Unofficial fan project, not affiliated with or endorsed by Keen Software House.
